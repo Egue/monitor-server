@@ -1,0 +1,18 @@
+[Unit]
+Description=Sentinel - Monitor de servidor con alertas Telegram
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/local/bin/sentinel
+Restart=always
+RestartSec=10
+Environment=RUST_LOG=info
+
+# Reiniciar si el proceso muere
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Install]
+WantedBy=multi-user.target
